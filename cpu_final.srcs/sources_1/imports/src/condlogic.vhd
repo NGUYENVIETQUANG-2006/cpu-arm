@@ -31,18 +31,9 @@ begin
   with Cond select CondEx <=
     Z                  when "0000",  -- EQ
     not Z              when "0001",  -- NE
-    C                  when "0010",  -- CS
-    not C              when "0011",  -- CC
     N                  when "0100",  -- MI
-    not N              when "0101",  -- PL
-    V                  when "0110",  -- VS
-    not V              when "0111",  -- VC
-    C and not Z        when "1000",  -- HI
-    (not C) or Z       when "1001",  -- LS
     ge                 when "1010",  -- GE
     not ge             when "1011",  -- LT
-    (not Z) and ge     when "1100",  -- GT
-    Z or not ge        when "1101",  -- LE
     '1'                when "1110",  -- AL
     '0'                when others;
 

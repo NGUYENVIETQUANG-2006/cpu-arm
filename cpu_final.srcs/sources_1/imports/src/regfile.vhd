@@ -11,17 +11,18 @@ entity regfile is
 end entity;
 
 architecture rtl of regfile is
-  type reg_t is array (0 to 15) of std_logic_vector(31 downto 0);
-  signal rf : reg_t := (others => (others => '0'));
+    type reg_t is array (0 to 15) of std_logic_vector(31 downto 0);
+    signal rf : reg_t := (others => (others => '0'));
 begin
-  process (clk) begin
-    if rising_edge(clk) then
-      if we3 = '1' then
-        rf(to_integer(unsigned(wa3))) <= wd3;
-      end if;
-    end if;
-  end process;
+    process (clk) 
+    begin
+        if rising_edge(clk) then
+            if we3 = '1' then
+                rf(to_integer(unsigned(wa3))) <= wd3;
+            end if;
+        end if;
+    end process;
 
-  rd1 <= r15 when ra1 = "1111" else rf(to_integer(unsigned(ra1)));
-  rd2 <= r15 when ra2 = "1111" else rf(to_integer(unsigned(ra2)));
+    rd1 <= r15 when ra1 = "1111" else rf(to_integer(unsigned(ra1)));
+    rd2 <= r15 when ra2 = "1111" else rf(to_integer(unsigned(ra2)));
 end architecture;
